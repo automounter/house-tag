@@ -130,12 +130,13 @@ def run(excel_path, sources, progress_callback=None, engine="claude"):
     cells = _red_cells(ws)
 
     # one question per distinct name in its context (the same title can appear on several rows)
-    items, key_of = [], {}
+    items, key_of, item_of_cell = [], {}, []
     for row, col in cells:
         k = (col, str(row[col].value), str(row[nl.COL_ARTIST].value or ""), str(row[nl.COL_ALBUM].value or ""))
         if k not in key_of:
             key_of[k] = len(items) + 1
             items.append({"id": key_of[k], "kind": KIND[col], "text": k[1], "artist": k[2], "album": k[3]})
+        item_of_cell.append(key_of[k])
 
     name = ENGINES[engine]
     answers = {}
@@ -160,10 +161,9 @@ def run(excel_path, sources, progress_callback=None, engine="claude"):
 
     stats = {"green": 0, "orange": 0, "kept": 0, "none": 0}
     review = {}
-    for row, col in cells:
+    # 書き換えの途中で同じ行のアーティスト名・アルバム名が変わるので、キーは書き換える前に作ったものを使う
+    for (row, col), i in zip(cells, item_of_cell):
         c = row[col]
-        k = (col, str(c.value), str(row[nl.COL_ARTIST].value or ""), str(row[nl.COL_ALBUM].value or ""))
-        i = key_of[k]
         ans, western = answers.get(i, (None, False))
         old = c.value
         if not ans:

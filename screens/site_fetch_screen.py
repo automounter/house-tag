@@ -34,13 +34,13 @@ def build(parent, app):
     title_box.pack(side="left", padx=(12, 0))
     row = tk.Frame(title_box, bg=theme["bg"])
     row.pack(anchor="w")
-    tk.Label(row, text="サイトから取り寄せる", bg=theme["bg"], fg=theme["text"], font=(FONT_DISPLAY, 16, "bold")).pack(side="left")
+    tk.Label(row, text="How To Make House から取り寄せる", bg=theme["bg"], fg=theme["text"], font=(FONT_DISPLAY, 16, "bold")).pack(side="left")
     w.help_badge(row, theme,
-                 "フォルダ（アルバム1枚）ごとに、曲名・曲番号・長さを MP3 データベースのサイトに送り、合ったアルバムのタグを受け取ります。\n"
+                 "フォルダ（アルバム1枚）ごとに、曲名・曲番号・長さを How To Make House（how-to-make-house.com）に送り、合ったアルバムのタグを受け取ります。\n"
                  "A：全部の曲が合った（最初から選ばれています）／B：だいたい合った（見て選んでください）／C：合わない（書きません）。\n"
                  "書く前に、元のタグを控えに取ります（STEP02 と同じ控え。元に戻せます）。"
                  ).pack(side="left", padx=(6, 0))
-    tk.Label(title_box, text="STEP 08 の別の道 ・ Excel を使わずに、サイトのタグを手元の MP3 に書く", bg=theme["bg"],
+    tk.Label(title_box, text="STEP 08 の別の道 ・ Excel を使わずに、How To Make House のタグを手元の MP3 に書く", bg=theme["bg"],
              fg=theme["text_muted"], font=(FONT_BODY, 10)).pack(anchor="w")
 
     # フォルダ
@@ -136,6 +136,17 @@ def build(parent, app):
 
     def do_ask():
         root = root_var.get().strip()
+        # プレイリストの URL をここに貼る人がいた（2026-12-04）。URL なら「プレイリストを DJ ソフトへ」に案内する
+        if root.startswith(("http://", "https://")) or "playlist.php" in root:
+            if messagebox.askyesno("プレイリストの URL", "これはプレイリストのページの URL です。\n"
+                                   "この画面は、手元の MP3 のフォルダを選んでタグを書く画面です。\n\n"
+                                   "プレイリストを DJ ソフト用のファイルにするのは「プレイリストを DJ ソフトへ」です。開きますか？"):
+                app.__dict__.setdefault("playlist_export_state", {"ref": "", "root": app.cfg.get("source_folder", ""),
+                                        "out": app.cfg.get("excel_folder", ""), "files": None, "files_root": None,
+                                        "playlist": None, "pairs": None})["ref"] = root
+                root_var.set(state["root"] if not str(state["root"]).startswith("http") else "")
+                app.show_playlist_export()
+            return
         if not os.path.isdir(root):
             messagebox.showwarning("フォルダ", "フォルダが見つかりません。")
             return
@@ -150,7 +161,7 @@ def build(parent, app):
         def done(albums):
             state["albums"] = albums
             render()
-        app.run_task("サイトから取り寄せ：読み込みと問い合わせ", target, done)
+        app.run_task("How To Make House から取り寄せ：読み込みと問い合わせ", target, done)
 
     def do_write():
         albums = state["albums"] or []
@@ -175,7 +186,7 @@ def build(parent, app):
             if messagebox.askyesno("書きました", f"{res['files']} 曲を処理し、{len(res['rows'])} か所を書き換えました。\n"
                                                 f"元のタグの控え：{res['backup_dir']}\n記録：{res['log_path']}\n\n記録を開きますか？"):
                 open_path(res["log_path"])
-        app.run_task("サイトから取り寄せ：書き込み", target, done)
+        app.run_task("How To Make House から取り寄せ：書き込み", target, done)
 
     w.button(toolbar, "選んだアルバムに書く", do_write, theme, kind="primary").pack(side="right")
     w.button(toolbar, "読み込んで問い合わせる", do_ask, theme, kind="secondary").pack(side="right", padx=(0, 8))

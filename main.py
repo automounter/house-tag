@@ -16,7 +16,8 @@ from logger import setup_logging
 
 from screens import (dashboard, cleanup_screen, settings_screen, verify_screen, integrity_screen,
                       artwork_screen, organize_screen, genre_screen, tag_table_screen,
-                      albumartist_screen, name_lookup_screen, site_fetch_screen)
+                      albumartist_screen, name_lookup_screen, site_fetch_screen,
+                      playlist_export_screen)
 from backend import extract as backend_extract
 from backend import translate as backend_translate
 from backend import genre as backend_genre
@@ -120,6 +121,8 @@ class TagFlowApp:
             self.show_tag_table()
         elif self.current_screen_name == "site_fetch":
             self.show_site_fetch()
+        elif self.current_screen_name == "playlist_export":
+            self.show_playlist_export()
 
     def _clear_container(self):
         for child in self.container.winfo_children():
@@ -180,6 +183,11 @@ class TagFlowApp:
         self.current_screen_name = "site_fetch"
         self._clear_container()
         site_fetch_screen.build(self.container, self)
+
+    def show_playlist_export(self):
+        self.current_screen_name = "playlist_export"
+        self._clear_container()
+        playlist_export_screen.build(self.container, self)
 
     def show_tag_table(self):
         self.current_screen_name = "tag_table"

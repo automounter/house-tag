@@ -16,7 +16,7 @@ from mutagen.mp3 import MP3
 
 from backend import tag_backup
 
-DEFAULT_URL = "https://how-to-make-house.com/mp3db/api/match.php"
+DEFAULT_URL = "https://how-to-make-house.com/api/match.php"  # 2026-12-02 にサイトの場所が /mp3db/ から / に変わった
 BATCH = 20  # 1回に問い合わせる枚数（サイトは 50 枚まで）
 
 # 書ける項目。画面のチェックの並びもこの順
@@ -89,15 +89,15 @@ def _post(url, key, payload):
             msg = json.loads(e.read().decode("utf-8")).get("error", "")
         except Exception:
             msg = ""
-        raise RuntimeError(f"サイトの窓口がエラーを返しました（{e.code}）：{msg}") from e
+        raise RuntimeError(f"How To Make House の窓口がエラーを返しました（{e.code}）：{msg}") from e
     except urllib.error.URLError as e:
-        raise RuntimeError(f"サイトにつながりません：{e.reason}") from e
+        raise RuntimeError(f"How To Make House につながりません：{e.reason}") from e
 
 
 def ask(albums, url, key, progress=None):
     """アルバムごとにサイトへ問い合わせ、各アルバムに result を付けて返す。"""
     if not key:
-        raise RuntimeError("サイトの鍵が設定されていません。設定の画面で、マイページの「TagFlow の鍵」で作った鍵を入れてください。")
+        raise RuntimeError("How To Make House の鍵が設定されていません。設定の画面で、マイページの「TagFlow の鍵」で作った鍵を入れてください。")
     for i in range(0, len(albums), BATCH):
         part = albums[i:i + BATCH]
         payload = {"albums": [{"folder": os.path.basename(a["folder"]), "album_id": a["album_id"],
@@ -107,7 +107,7 @@ def ask(albums, url, key, progress=None):
         for a, r in zip(part, res.get("results", [])):
             a["result"] = r
         if progress:
-            progress(min(i + BATCH, len(albums)), len(albums), f"サイトに問い合わせ中 {min(i + BATCH, len(albums))}/{len(albums)} 枚")
+            progress(min(i + BATCH, len(albums)), len(albums), f"How To Make House に問い合わせ中 {min(i + BATCH, len(albums))}/{len(albums)} 枚")
     return albums
 
 

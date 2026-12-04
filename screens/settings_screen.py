@@ -206,8 +206,8 @@ def build(parent, app):
               bg=theme["bg"], fg=theme["text_faint"], font=(FONT_BODY, 10), anchor="w").pack(anchor="w")
 
     _hr(body, theme)
-    _section(body, theme, "サイトから取り寄せ", "MP3 データベースのサイトから MP3 タグを取り寄せるときの窓口と鍵です。",
-             help_text="鍵は、サイトにログインしてマイページの「TagFlow の鍵」で作ります。鍵は人に教えないでください。")
+    _section(body, theme, "How To Make House とのつなぎ", "How To Make House（how-to-make-house.com）から、タグやプレイリストを取り寄せるときの窓口と鍵です。",
+             help_text="鍵は、How To Make House にログインしてマイページの「TagFlow の鍵」で作ります。鍵は人に教えないでください。")
     site_url_var = _text_field(body, theme, "窓口の URL", app.cfg.get("mp3db_api_url") or site_fetch.DEFAULT_URL)
     site_key_var = _text_field(body, theme, "鍵", app.cfg.get("mp3db_api_key", ""), secret=True)
 

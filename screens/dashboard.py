@@ -108,12 +108,15 @@ def build(parent, app):
                   font=(FONT_BODY, 11)).pack(side="left", padx=10)
 
     # サイト（MP3 データベース）から取り寄せる別の道（2026-11-25）。Excel の STEP の外に置く
-    fetch_btn = w.button(header, "⇩ サイトから取り寄せる", app.show_site_fetch, theme, kind="secondary")
+    fetch_btn = w.button(header, "⇩ How To Make House から取り寄せる", app.show_site_fetch, theme, kind="secondary")
+    # サイトのプレイリストを DJ ソフト用のファイルに（2026-12-04）
+    dj_btn = w.button(header, "♫ プレイリストを DJ ソフトへ", app.show_playlist_export, theme, kind="secondary")
 
     settings_btn = tk.Frame(header, bg=theme["bg_elevated_2"], width=32, height=32,
                              highlightbackground=theme["border"], highlightthickness=1)
     settings_btn.pack(side="right", padx=(14, 0))
     fetch_btn.pack(side="right", padx=(14, 0))
+    dj_btn.pack(side="right", padx=(14, 0))
     settings_btn.pack_propagate(False)
     lbl = tk.Label(settings_btn, text="≡", bg=theme["bg_elevated_2"], fg=theme["text_muted"],
                     font=(FONT_BODY, 16))
