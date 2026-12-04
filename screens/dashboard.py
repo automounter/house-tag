@@ -84,10 +84,7 @@ def build(parent, app):
     header = tk.Frame(outer, bg=theme["bg"])
     header.pack(fill="x", pady=(0, 10))
 
-    mark = tk.Frame(header, bg=theme["accent"], width=32, height=32)
-    mark.pack(side="left")
-    mark.pack_propagate(False)
-    tk.Label(mark, text="♪", bg=theme["accent"], fg=theme["bg"], font=(FONT_DISPLAY, 14, "bold")).pack(expand=True)
+    _build_header_mark(header, app, theme)
 
     title_box = tk.Frame(header, bg=theme["bg"])
     title_box.pack(side="left", padx=(10, 0))
@@ -141,6 +138,22 @@ def build(parent, app):
     # a natural, unobtrusive spot for a corner logo
     last_row, last_col = divmod(len(STEP_DEFS), 3)
     _build_logo(grid, app, theme, last_row, last_col)
+
+
+def _build_header_mark(header, app, theme):
+    # 左上はアプリのアイコン（名前を HouseTag に変えたとき、仮の「♪」から替えた）。読めないときだけ「♪」
+    try:
+        img = Image.open(APP_ICON_PATH).convert("RGBA")
+        img = img.crop(img.getchannel("A").getbbox()).resize((44, 44), Image.LANCZOS)
+        app._header_mark_ref = ImageTk.PhotoImage(img)
+        tk.Label(header, image=app._header_mark_ref, bg=theme["bg"]).pack(side="left")
+        return
+    except Exception:
+        pass
+    mark = tk.Frame(header, bg=theme["accent"], width=32, height=32)
+    mark.pack(side="left")
+    mark.pack_propagate(False)
+    tk.Label(mark, text="♪", bg=theme["accent"], fg=theme["bg"], font=(FONT_DISPLAY, 14, "bold")).pack(expand=True)
 
 
 def _build_logo(grid, app, theme, row, column):
