@@ -6,12 +6,12 @@ import os
 from config import CONFIG_DIR
 
 LOG_DIR = os.path.join(CONFIG_DIR, "logs")
-LOG_PATH = os.path.join(LOG_DIR, "tagflow.log")
+LOG_PATH = os.path.join(LOG_DIR, "housetag.log")
 
 
 def setup_logging():
     os.makedirs(LOG_DIR, exist_ok=True)
-    logger = logging.getLogger("tagflow")
+    logger = logging.getLogger("housetag")
     logger.setLevel(logging.INFO)
     if not logger.handlers:
         handler = logging.handlers.RotatingFileHandler(

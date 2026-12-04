@@ -28,16 +28,16 @@ class TaskCancelled(Exception):
     pass
 
 
-class TagFlowApp:
+class HouseTagApp:
     def __init__(self):
         self.log = setup_logging()
-        self.log.info("Tag FloW 起動")
+        self.log.info("HouseTag 起動")
 
         self.cfg = load_config()
         self.theme = get_theme(self.cfg.get("theme", "dark"))
 
         self.root = tk.Tk()
-        self.root.title("Tag FloW")
+        self.root.title("HouseTag")
         # Linux では入力欄に白い枠（フォーカスの縁取り）が出るので消す
         self.root.option_add("*Entry.highlightThickness", 0)
         self.root.geometry("1180x820")
@@ -85,7 +85,7 @@ class TagFlowApp:
             if not ok:
                 return
             self.log.warning("処理実行中にアプリを終了")
-        self.log.info("Tag FloW 終了")
+        self.log.info("HouseTag 終了")
         self.root.destroy()
 
     # ---------- theme / navigation ----------
@@ -337,5 +337,5 @@ class TagFlowApp:
 
 
 if __name__ == "__main__":
-    app = TagFlowApp()
+    app = HouseTagApp()
     app.run()

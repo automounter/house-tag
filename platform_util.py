@@ -9,12 +9,25 @@ IS_MAC = sys.platform == "darwin"
 IS_WINDOWS = sys.platform.startswith("win")
 
 
-def config_dir():
+def _config_dir_named(name):
     if IS_MAC:
-        return os.path.expanduser("~/Library/Application Support/TagFlow")
+        return os.path.expanduser(f"~/Library/Application Support/{name}")
     if IS_WINDOWS:
-        return os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "TagFlow")
-    return os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "TagFlow")
+        return os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), name)
+    return os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), name)
+
+
+def config_dir():
+    # 2026-12-04 に名前を TagFlow から HouseTag に変えた。前の名前の設定（鍵・タグの控え・記録）があれば、最初の1回だけ場所の名前を付け替えて引き継ぐ
+    # （写すと、タグの控えが何 GB もあって時間がかかり、容量も2倍になるため）
+    path = _config_dir_named("HouseTag")
+    old = _config_dir_named("TagFlow")
+    if not os.path.exists(path) and os.path.isdir(old):
+        try:
+            os.rename(old, path)
+        except OSError:
+            pass
+    return path
 
 
 def open_path(path):

@@ -102,7 +102,7 @@ class Http:
 
     def get(self, src, url, headers=None):
         headers = dict(headers or {})
-        headers.setdefault("User-Agent", "TagFlow/1.0")
+        headers.setdefault("User-Agent", "HouseTag/1.0")
         names = {"apple": "Apple Music", "spotify": "Spotify", "discogs": "Discogs"}
         for attempt in range(3):
             self._wait(src)

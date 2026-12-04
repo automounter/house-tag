@@ -91,7 +91,7 @@ def build(parent, app):
 
     title_box = tk.Frame(header, bg=theme["bg"])
     title_box.pack(side="left", padx=(10, 0))
-    tk.Label(title_box, text="Tag FloW", bg=theme["bg"], fg=theme["text"],
+    tk.Label(title_box, text="HouseTag", bg=theme["bg"], fg=theme["text"],
               font=(FONT_DISPLAY, 20, "bold")).pack(anchor="w")
     tk.Label(title_box, text="MP3 ライブラリ管理", bg=theme["bg"], fg=theme["text_muted"],
               font=(FONT_BODY, 11)).pack(anchor="w")
@@ -146,7 +146,7 @@ def build(parent, app):
 def _build_logo(grid, app, theme, row, column):
     theme_name = app.cfg.get("theme", "dark")
     photos = []
-    # Tag FloW's app icon first, then the Freebear Factory logo
+    # HouseTag's app icon first, then the Freebear Factory logo
     for path in (APP_ICON_PATH, LOGO_PATHS.get(theme_name)):
         if not path or not os.path.exists(path):
             continue
@@ -277,7 +277,7 @@ def _make_action(app, key):
                 _warn(app, "先に設定画面で「MP3保存元フォルダ」と「Excel保存先フォルダ」を指定してください。")
                 return
             ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-            out_path = os.path.join(excel_folder, f"TagFloW_{ts}.xlsx")
+            out_path = os.path.join(excel_folder, f"HouseTag_{ts}.xlsx")
 
             def target(cb):
                 return backend_extract.run(src, out_path, cb)

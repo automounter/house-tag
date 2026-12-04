@@ -80,7 +80,7 @@ def scan(root, progress=None):
 def _post(url, key, payload):
     req = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"), method="POST",
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}",
-                                          "User-Agent": "TagFlow"})
+                                          "User-Agent": "HouseTag"})
     try:
         with urllib.request.urlopen(req, timeout=60) as res:
             return json.loads(res.read().decode("utf-8"))
@@ -97,7 +97,7 @@ def _post(url, key, payload):
 def ask(albums, url, key, progress=None):
     """アルバムごとにサイトへ問い合わせ、各アルバムに result を付けて返す。"""
     if not key:
-        raise RuntimeError("How To Make House の鍵が設定されていません。設定の画面で、マイページの「TagFlow の鍵」で作った鍵を入れてください。")
+        raise RuntimeError("How To Make House の鍵が設定されていません。設定の画面で、マイページの「HouseTag の鍵」で作った鍵を入れてください。")
     for i in range(0, len(albums), BATCH):
         part = albums[i:i + BATCH]
         payload = {"albums": [{"folder": os.path.basename(a["folder"]), "album_id": a["album_id"],
@@ -120,7 +120,7 @@ def _frame(key, value):
 def _cover(url, cache):
     if url not in cache:
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "TagFlow"}), timeout=30) as res:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "HouseTag"}), timeout=30) as res:
                 data = res.read()
             mime = "image/png" if data[:8] == b"\x89PNG\r\n\x1a\n" else "image/jpeg"
             cache[url] = (mime, data)

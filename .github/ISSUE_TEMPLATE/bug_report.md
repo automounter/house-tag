@@ -18,9 +18,9 @@ labels: bug
 
 - OS とその版：<!-- 例：Windows 11 24H2、Ubuntu 24.04、macOS 15 -->
 - Python の版：<!-- python3 --version の結果 -->
-- Tag FloW の版：<!-- git log -1 --oneline の結果 -->
+- HouseTag の版：<!-- git log -1 --oneline の結果 -->
 - STEP：<!-- 例：STEP 03 の名前照会 -->
 
 ## 出たメッセージ・ログ
 
-<!-- ログは設定の場所の logs/tagflow.log にあります。曲名・フォルダ名が入るので、貼る前に確かめてください -->
+<!-- ログは設定の場所の logs/housetag.log にあります。曲名・フォルダ名が入るので、貼る前に確かめてください -->

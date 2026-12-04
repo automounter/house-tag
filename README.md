@@ -1,4 +1,4 @@
-# Tag FloW
+# HouseTag
 
 MP3 のタグ（ID3）を、STEP を順にたどって整えるデスクトップアプリです。Python と tkinter で動き、macOS・Windows・Linux で使えます。
 
@@ -44,11 +44,11 @@ MP3 のタグ（ID3）を、STEP を順にたどって整えるデスクトッ�
 
 Linux で日本語の字体が無いときは、Ubuntu・Debian は `fonts-noto-cjk`、RHEL 系は `google-noto-sans-cjk-ttc-fonts` も入れてください。
 
-### 2. Tag FloW を取ってきて、部品を入れる
+### 2. HouseTag を取ってきて、部品を入れる
 
 ```sh
-git clone https://github.com/automounter/tag-flow.git
-cd tag-flow
+git clone https://github.com/automounter/house-tag.git
+cd house-tag
 python3 -m venv .venv
 ```
 
@@ -86,15 +86,15 @@ macOS では、Finder で `run.command` をダブルクリックしても起動�
 - **出力先フォルダ**：STEP 08 でコピーする先
 - **Excel 保存先フォルダ**：STEP 02 で書き出す Excel の置き場所
 - **辞書データ フォルダ**：英語表記・ジャンルの辞書の置き場所。同梱の `data/` を使うときは空のままでよい
-- **How To Make House とのつなぎ**：サイトの鍵。サイトにログインし、右上の名前のメニュー →「TagFlow の鍵」で作る（作ったときに一度だけ表示される）
+- **How To Make House とのつなぎ**：サイトの鍵。サイトにログインし、右上の名前のメニュー →「HouseTag の鍵」で作る（作ったときに一度だけ表示される）
 
 設定は次の場所に保存されます。
 
 | OS | 場所 |
 |---|---|
-| macOS | `~/Library/Application Support/TagFlow/` |
-| Windows | `%APPDATA%\TagFlow\` |
-| Linux | `~/.config/TagFlow/` |
+| macOS | `~/Library/Application Support/HouseTag/` |
+| Windows | `%APPDATA%\HouseTag\` |
+| Linux | `~/.config/HouseTag/` |
 
 ### Discogs・Spotify のキー（任意）
 
@@ -133,7 +133,7 @@ STEP 03 の名前照会で、見つからなかったものを AI に補って�
 
 ## 不具合の報告
 
-[Issues](https://github.com/automounter/tag-flow/issues) から知らせてください。OS とその版、Python の版、どの STEP で何をしたか、出たメッセージを書いてもらえると助かります。ログは設定の場所の `logs/` にあります（曲名やフォルダ名が入るので、貼る前に確かめてください）。
+[Issues](https://github.com/automounter/house-tag/issues) から知らせてください。OS とその版、Python の版、どの STEP で何をしたか、出たメッセージを書いてもらえると助かります。ログは設定の場所の `logs/` にあります（曲名やフォルダ名が入るので、貼る前に確かめてください）。
 
 ## ライセンス
 

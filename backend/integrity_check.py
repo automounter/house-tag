@@ -185,7 +185,7 @@ def run(baseline_path, current_path, output_dir, progress_callback=None):
 
     os.makedirs(output_dir, exist_ok=True)
     ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_path = os.path.join(output_dir, f"TagFloW_{ts}_整合性確認.xlsx")
+    out_path = os.path.join(output_dir, f"HouseTag_{ts}_整合性確認.xlsx")
     out_wb.save(out_path)
 
     if progress_callback:

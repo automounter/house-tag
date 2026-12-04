@@ -139,7 +139,7 @@ def run_async(widget, work_fn, on_done, interval=150):
     woken across threads) -- so any screen doing background work (a network
     call, a slow filesystem scan) must schedule its callback from a poll
     that was itself first scheduled on the main thread, mirroring
-    TagFlowApp.run_task. on_done(result, error) is called with error=None
+    HouseTagApp.run_task. on_done(result, error) is called with error=None
     on success, or the caught exception otherwise."""
     import threading
 
@@ -226,7 +226,7 @@ def enable_mousewheel(canvas):
 
 
 def progress_bar(parent, theme):
-    style_name = "TagFlow.Horizontal.TProgressbar"
+    style_name = "HouseTag.Horizontal.TProgressbar"
     style = ttk.Style()
     try:
         style.theme_use("clam")

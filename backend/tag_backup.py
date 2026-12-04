@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Keeps a copy of each MP3's original ID3 tag, taken the first time Tag FloW
+"""Keeps a copy of each MP3's original ID3 tag, taken the first time HouseTag
 reads the file (STEP02), so "元に戻す" can put it back exactly -- including
 fields that were empty, artwork, other frames and the ID3 version.
 

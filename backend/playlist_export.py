@@ -46,13 +46,13 @@ def parse_ref(text):
 
 def fetch(ref, match_url, key):
     if not key:
-        raise RuntimeError("How To Make House の鍵が設定されていません。設定の画面で、マイページの「TagFlow の鍵」で作った鍵を入れてください。")
+        raise RuntimeError("How To Make House の鍵が設定されていません。設定の画面で、マイページの「HouseTag の鍵」で作った鍵を入れてください。")
     pid, share = parse_ref(ref)
     params = {"id": pid}
     if share:
         params["s"] = share
     req = urllib.request.Request(api_url(match_url) + "?" + urllib.parse.urlencode(params),
-                                 headers={"Authorization": f"Bearer {key}", "User-Agent": "TagFlow"})
+                                 headers={"Authorization": f"Bearer {key}", "User-Agent": "HouseTag"})
     try:
         with urllib.request.urlopen(req, timeout=60) as res:
             return json.loads(res.read().decode("utf-8"))
@@ -226,7 +226,7 @@ def write_rekordbox(folder, name, pairs):
     path = os.path.join(folder, _safe_name(name) + "_rekordbox.xml")
     found = [(t, f) for t, f, _ in pairs if f]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<DJ_PLAYLISTS Version="1.0.0">',
-             '  <PRODUCT Name="Tag FloW" Version="1" Company=""/>', f'  <COLLECTION Entries="{len(found)}">']
+             '  <PRODUCT Name="HouseTag" Version="1" Company=""/>', f'  <COLLECTION Entries="{len(found)}">']
     for n, (t, f) in enumerate(found, 1):
         bpm = f["bpm"] or (str(t["bpm"]) if t.get("bpm") else "")
         try:

@@ -17,7 +17,7 @@ API_URL = "https://itunes.apple.com/search"
 
 def _fetch(term, entity, limit=5):
     url = API_URL + "?" + urllib.parse.urlencode({"term": term, "entity": entity, "limit": limit})
-    req = urllib.request.Request(url, headers={"User-Agent": "TagFlow/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "HouseTag/1.0"})
     with urllib.request.urlopen(req, timeout=10) as resp:
         return json.load(resp)
 
